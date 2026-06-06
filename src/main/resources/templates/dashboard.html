@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - OAuth2 Demo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+            min-height: 100vh;
+            color: #c9d1d9;
+        }
+        .header {
+            background: #161b22;
+            border-bottom: 1px solid #30363d;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header h2 { color: #58a6ff; font-size: 1.2em; }
+        .btn-logout {
+            background: #21262d;
+            color: #c9d1d9;
+            border: 1px solid #30363d;
+            padding: 8px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: background 0.2s;
+        }
+        .btn-logout:hover { background: #30363d; }
+        .main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+        }
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid #30363d;
+            margin-bottom: 16px;
+        }
+        .username {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: #58a6ff;
+        }
+        .fullname {
+            font-size: 1.3em;
+            color: #c9d1d9;
+            margin: 8px 0;
+        }
+        .github-link {
+            color: #8b949e;
+            text-decoration: none;
+            font-size: 0.95em;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .github-link:hover { color: #58a6ff; }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+            text-align: left;
+        }
+        .info-item {
+            background: #0d1117;
+            border: 1px solid #21262d;
+            border-radius: 8px;
+            padding: 14px 18px;
+        }
+        .info-label {
+            font-size: 0.8em;
+            color: #484f58;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .info-value {
+            font-size: 1em;
+            color: #c9d1d9;
+        }
+        .info-value.null { color: #484f58; font-style: italic; }
+        .stats {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-num {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #58a6ff;
+        }
+        .stat-label {
+            font-size: 0.8em;
+            color: #484f58;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h2>OAuth2 Demo - Dashboard</h2>
+    <a class="btn-logout" th:href="@{/logout}">退出登录</a>
+</div>
+<div class="main">
+    <div class="card">
+        <img class="avatar" th:src="${avatarUrl}" alt="avatar">
+        <div class="username" th:text="'@' + ${login}">@username</div>
+        <div class="fullname" th:text="${name}">Full Name</div>
+        <a class="github-link" th:href="${htmlUrl}" target="_blank" th:text="${htmlUrl}">GitHub Profile</a>
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-num" th:text="${followers}">0</div>
+                <div class="stat-label">Followers</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num" th:text="${following}">0</div>
+                <div class="stat-label">Following</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num" th:text="${publicRepos}">0</div>
+                <div class="stat-label">Public Repos</div>
+            </div>
+        </div>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Company</div>
+                <div class="info-value" th:classappend="${company == null} ? 'null'"
+                     th:text="${company != null} ? ${company} : '未填写'">未填写</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Location</div>
+                <div class="info-value" th:classappend="${location == null} ? 'null'"
+                     th:text="${location != null} ? ${location} : '未填写'">未填写</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Blog</div>
+                <div class="info-value" th:classappend="${blog == null || blog.isEmpty()} ? 'null'"
+                     th:text="${blog != null && !blog.isEmpty()} ? ${blog} : '未填写'">未填写</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Email</div>
+                <div class="info-value" th:classappend="${email == null} ? 'null'"
+                     th:text="${email != null} ? ${email} : '未公开'">未公开</div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
